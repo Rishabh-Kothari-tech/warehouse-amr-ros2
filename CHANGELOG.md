@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.1 — 11 Dec 2026
+
+### Added
+- Overview video of a real Webots run (`docs/media/overview.mp4`), README clip and thumbnail: overhead chase
+  camera, whole-warehouse shots, live Nav2 map inset and step tracker built from the mission log.
+- `scripts/recording/`: viewpoint switching and desktop recording of Webots from WSL2; `scripts/video/`: video and
+  thumbnail compositor.
+
 ## v1.0.0 — 27 Nov 2026
 
 First complete release: racked warehouse, on-device agentic layer with verifiers, live operations dashboard, CI.

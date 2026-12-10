@@ -13,10 +13,17 @@ navigation, a mission layer with a route optimiser, and an **AI agent that turns
 validated robot missions**, running fully on a laptop GPU with a free 3B open model. Built for the IIT
 Gandhinagar PG Diploma (AI-ML & Agentic AI Engineering), Forward Deployed Engineering track.
 
+![The robot running a plain-English order in Webots, with the live Nav2 map](docs/media/overview.gif)
+
+*A real recorded run in Webots: one plain-English order, an optimised route (31% shorter), two picks and a drop-off.
+The inset is the live map with the Nav2 plan and the robot's actual trail.
+[Full 47 s video](docs/media/overview.mp4).*
+
+<details><summary>Agent view of the same kind of mission (order, parsed intent, optimised route)</summary>
+
 ![Plain-English order to optimised robot mission](docs/media/demo.gif)
 
-*A real recorded mission (sped up): the on-device model parses the order, the optimiser sequences the pick-ups on
-Nav2 path lengths, and the robot drives it. The trail is the robot's actual path.*
+</details>
 
 ## Where the AI is
 
@@ -110,7 +117,8 @@ runs (`stop_sim.sh`), or the next launch connects to the stale instance.
 | `amr_description`, `amr_bringup` | standalone URDF + RViz view; helper nodes |
 
 `scripts/`: `generate_warehouse_world.py` (world + stations from one layout), `mapping_drive.py`,
-`record_demo.py` + `render_demo_gif.py` (this README's GIF), `setup.sh`.
+`record_demo.py` + `render_demo_gif.py` (agent-view GIF), `setup.sh`;
+`scripts/recording/` (Webots screen recording from WSL) and `scripts/video/` (overview video and thumbnail).
 
 ## Engineering documentation
 
