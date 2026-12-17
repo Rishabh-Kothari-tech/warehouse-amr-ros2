@@ -77,3 +77,28 @@ def test_large_instance_uses_heuristic_and_is_feasible():
 def test_empty_orders():
     steps, cost, _ = optimal_plan([], 'home', 'charger', euclid)
     assert [s.station for s in steps] == ['charger'] and cost == pytest.approx(3.4)
+
+
+def test_fleet_plan_splits_far_apart_orders():
+    from amr_tasks.scheduler import Order, fleet_plan
+    pos = {'r1': (0, 0), 'r2': (10, 0), 'a': (1, 0), 'b': (2, 0), 'c': (9, 0), 'd': (8, 0)}
+
+    def dist(p, q):
+        return abs(pos[p][0] - pos[q][0]) + abs(pos[p][1] - pos[q][1])
+    orders = [Order('o1', 'x', 'a', 'b'), Order('o2', 'y', 'c', 'd')]
+    plans, makespan, total, method = fleet_plan(orders, {'r1': 'r1', 'r2': 'r2'}, None, dist, capacity=2)
+    assert set(plans) == {'r1', 'r2'}
+    assert [s.station for s in plans['r1'][0]] == ['a', 'b']
+    assert [s.station for s in plans['r2'][0]] == ['c', 'd']
+    assert makespan == 2 and total == 4 and 'exact' in method
+
+
+def test_fleet_plan_single_robot_matches_optimal():
+    from amr_tasks.scheduler import Order, fleet_plan, optimal_plan
+    pos = {'s': (0, 0), 'a': (3, 0), 'b': (3, 4), 'c': (0, 4)}
+
+    def dist(p, q):
+        return ((pos[p][0] - pos[q][0]) ** 2 + (pos[p][1] - pos[q][1]) ** 2) ** 0.5
+    orders = [Order('o1', 'x', 'a', 'b'), Order('o2', 'y', 'c', 'b')]
+    plans, makespan, total, _ = fleet_plan(orders, {'only': 's'}, None, dist, capacity=2)
+    assert abs(makespan - optimal_plan(orders, 's', None, dist, 2)[1]) < 1e-9 and makespan == total

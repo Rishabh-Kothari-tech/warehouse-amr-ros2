@@ -40,6 +40,9 @@ Severity (S): 3 = could cause collision or damage, 2 = wrong work done, 1 = nuis
 | H10 | Mission aborts or robot "stuck" | planner timeouts under load; crawling near shelves | 1 | BT server timeout 200 ms; one retry per leg; TTC braking instead of fixed slowdown circle (3/6) | 0 aborts in final runs (2 in the rejected slowdown-circle design) | Low |
 | H11 | Agent unavailable | cloud outage, no credits, model not loaded | 1 | on-device model by default; Claude only if a test call succeeds; rule-based fallback; model kept resident | auto-selection tested with no API credits | Low |
 | H12 | Malicious or garbled text from the command channel | anything that can publish `/agent/command` | 2 | the model can only fill a closed intent schema; tools are a fixed allow-list; dashboard bound to 127.0.0.1 | design review | Low (sim); a real site needs authenticated commands |
+| H14 | Robot picks from a tote that is empty or holds the wrong product | stock-out, misplaced tote, inventory out of date | 2 | camera check before every pick; item and its drop skipped and reported as a stock discrepancy (v1.1) | live stock-out (circlips at rack A2) caught and reported; 5/5 live checks correct vs ground truth | Low (sim); a real site needs real-image fine-tuning |
+| H15 | Detector says a product is there when it is not | false positive, weakest on small fasteners (circlips AP50 0.82) | 2 | confidence threshold 0.45; the check is per station, so a false positive must coincide with the requested product at that rack | held-out mAP50 0.925; one false circlips detection seen at rack C1 (not a pick station for circlips) | Medium: no second sensor; the picker still confirms |
+| H16 | Two robots meet in an aisle | fleet robots plan independently | 3 | LiDAR sees other robots; local costmap avoidance and the TTC collision monitor stop each robot (5/6); robots return to separate bays | 3 live missions with two robots moving at once: 0 aborted or failed legs | Medium: no traffic rules, a head-on meeting in a 1.8 m aisle relies on Nav2 recovery |
 | H13 | Commands sent to a stale simulator | Windows Webots instance survives a WSL launch stop | 2 | `stop_sim.sh` kills Windows Webots; runbook check on port 1234 | found and fixed during development | Low |
 
 ## 3. Evidence summary
@@ -51,11 +54,13 @@ Severity (S): 3 = could cause collision or damage, 2 = wrong work done, 1 = nuis
 | Safety rules are enforced below the model | 31 unit tests; manager validation independent of the agent |
 | Navigation is safe at the operating speed | obstacle tests at 0.5 m/s; collision monitor active in every run |
 | Regressions are caught | benchmark re-run after every agent change; CI on every push |
+| Picks are checked against the shelf | detector held-out mAP50 0.925; a committed held-out render is re-checked in CI; live stock-out caught |
 
 ## 4. Known limitations
 
 - Simulation only; the battery, picking and dwell times are models.
-- No automatic relocalisation if AMCL diverges; no multi-robot traffic management.
+- No automatic relocalisation if AMCL diverges; no fleet traffic rules (robots avoid each other through Nav2 only).
+- The detector has only seen synthetic renders; the sim-to-real gap is unmeasured.
 - The verifiers are lexical: a request that names a product only by a synonym that shares no word with its SKU is
   refused (safe) rather than understood.
 - The benchmark is small (32 requests); it shows failure modes, not a reliability figure.

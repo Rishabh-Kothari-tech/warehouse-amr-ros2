@@ -10,3 +10,4 @@ string[] carrying
 uint32 capacity
 float64 odometer_m
 string last_message
+string fleet_json            # fleet: JSON list with the same fields per robot (empty for one robot)

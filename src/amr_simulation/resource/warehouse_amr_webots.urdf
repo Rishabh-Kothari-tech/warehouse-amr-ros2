@@ -123,10 +123,12 @@
         </visual>
     </link>
 
+    <!-- Front camera on a mast: 0.72 m above the floor, pitched 8 degrees up at the shelves (matches the
+         Webots Camera node "front_camera"). -->
     <joint name="camera_joint" type="fixed">
         <parent link="base_link"/>
         <child link="camera_link"/>
-        <origin xyz="0.22 0 0.22"/>
+        <origin xyz="0.15 0 0.72" rpy="0 -0.14 0"/>
     </joint>
 
     <joint name="base_footprint_joint" type="fixed">
@@ -143,6 +145,18 @@
                 <topicName>/scan</topicName>
                 <alwaysOn>true</alwaysOn>
                 <frameName>amr_lidar</frameName>
+            </ros>
+        </device>
+
+        <!-- Images on /camera/image_color (5 Hz, only while someone subscribes). The camera's Recognition
+             node also publishes ground-truth boxes on /camera/recognitions, used to score the detector. -->
+        <device reference="front_camera" type="Camera">
+            <ros>
+                <enabled>true</enabled>
+                <updateRate>5</updateRate>
+                <topicName>/camera</topicName>
+                <alwaysOn>false</alwaysOn>
+                <frameName>camera_link</frameName>
             </ros>
         </device>
 

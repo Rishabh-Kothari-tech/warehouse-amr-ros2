@@ -11,6 +11,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/ListStations.srv"
   "srv/GetRobotStatus.srv"
   "srv/PlanOrders.srv"
+  "srv/VerifyPick.srv"
   "action/ExecuteMission.action"
 )
 

@@ -18,6 +18,22 @@ source /opt/ros/jazzy/setup.bash && source ~/warehouse_amr_ws/install/setup.bash
 The robot must be at its spawn pose (origin) when AMCL starts: AMCL is initialised there. Restarting step 2 alone
 after the robot has moved needs a new initial pose (RViz "2D Pose Estimate").
 
+### Fleet mode (v1.1)
+
+| Step | Command | Ready when |
+|---|---|---|
+| 1 Simulation | `ros2 launch amr_simulation fleet_simulation.launch.py` | three `Configured and activated diffdrive_controller` lines |
+| 2 Localization + Nav2 | `ros2 launch amr_simulation fleet_navigation.launch.py` | seven `Managed nodes are active` lines (map + localization and navigation per robot) |
+| 3 Mission layer | `ros2 launch amr_tasks warehouse_tasks.launch.py robots:=amr1,amr2,amr3` | `Warehouse manager ready: 13 stations, capacity 2, robots: amr1, amr2, amr3` |
+| 4 Perception | `ros2 launch amr_perception perception.launch.py` | three `Perception ready: 18 SKUs` lines |
+| 5 Agent + dashboard | `ros2 launch amr_dashboard ops.launch.py robots:=amr1,amr2,amr3` | as in single-robot mode |
+
+Robots must be in their parking bays when step 2 starts (AMCL is initialised there). Memory: about 2.5 GB of WSL
+memory for the whole stack including the local model. Perception is optional: without it, missions run unverified.
+To retrain the detector after a layout change: `ros2 launch amr_perception dataset.launch.py out_dir:=~/amr_dataset/train
+count:=3000`, the same with `test`, `count:=400` and another `seed`, then `python3 scripts/perception/train_detector.py`
+(512 px, batch 8: on a 4 GB GPU, ultralytics trains in FP32 and batch 16 at 640 px spills into shared memory and ran at 5 images/s instead of 35).
+
 ## 2. Health checks
 
 | Check | Command | Expected |
@@ -59,6 +75,9 @@ Webots). A surviving Webots keeps port 1234 and the next launch silently connect
 | Navigation aborts with `Timed out ... compute_path_to_pose` | BT server timeout too short under WSL load | `bt_navigator.default_server_timeout: 200` |
 | Robot drives the wrong way after a restart | AMCL initialised at origin, robot elsewhere | restart the simulation, or set the initial pose in RViz |
 | First request takes ~45 s | model unloaded by Ollama | warm-up and `keep_alive` handle this; check `ollama ps` |
+| A pick is skipped with `STOCK DISCREPANCY` | the camera did not see the product at that rack | look at the dashboard camera panel; restock, or fix the inventory in the layout script |
+| Missions report "unverified" picks | perception not running or no model installed | start step 4; `ls install/amr_perception/share/amr_perception/models` |
+| Two robots stop facing each other in an aisle | no fleet traffic rules yet | Nav2 recovery usually clears it; otherwise cancel and re-send |
 | Dashboard shows another app's page | port in use on Windows | default is 8765; `ros2 launch amr_dashboard ops.launch.py port:=8790` |
 | Agent says it is in rule-based mode | Ollama not running and no usable API key | `ollama serve` / `ollama pull qwen2.5:3b` |
 

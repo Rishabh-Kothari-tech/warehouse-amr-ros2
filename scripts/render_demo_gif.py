@@ -52,6 +52,10 @@ def main(rec_path, map_yaml, out_path):
     status = [r for r in rows if r['kind'] == 'status' and r['data'].get('x') is not None]
     st_t = [r['t'] for r in status]
     plans = [r for r in rows if r['kind'] == 'plan']
+    for r in plans:  # v1.1 records {'robot', 'poses'}; the single-robot GIF uses the first robot's plans
+        if isinstance(r['data'], dict):
+            r['data'] = r['data']['poses'] if r['data'].get('robot') in ('', 'amr1') else []
+    plans = [r for r in plans if r['data']]
     events = [r for r in rows if r['kind'] == 'event']
     reply = next((r for r in rows if r['kind'] == 'reply'), None)
     intent = next((e for e in events if e['data'].get('type') == 'intent'), None)

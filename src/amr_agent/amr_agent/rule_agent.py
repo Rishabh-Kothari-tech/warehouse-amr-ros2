@@ -50,6 +50,9 @@ class RuleAgent:
             return f'Could not run that: {res["error"]}'
         if not res.get('success'):
             return f'Mission failed: {res.get("message")}'
+        if res.get('details'):  # fleet: distance is summed over robots, battery is the lowest of them
+            return (f'Done: {res.get("message")}. Robots drove {res.get("distance_m", 0):.1f} m in total, finished in '
+                    f'{res.get("duration_s", 0):.0f} s; lowest battery now {res.get("battery_pct", 0):.0f}%.')
         return (f'Done: {res.get("message")}. Drove {res.get("distance_m", 0):.1f} m in '
                 f'{res.get("duration_s", 0):.0f} s; battery now {res.get("battery_pct", 0):.0f}%.')
 

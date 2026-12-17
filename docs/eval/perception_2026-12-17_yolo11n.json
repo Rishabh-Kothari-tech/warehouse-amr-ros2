@@ -1,0 +1,39 @@
+{
+  "model": "yolo11n.pt",
+  "imgsz": 512,
+  "epochs_run": 30,
+  "images": {
+    "train": 2700,
+    "val": 300,
+    "held_out_test": 400
+  },
+  "classes": 18,
+  "held_out": {
+    "mAP50": 0.925,
+    "mAP50_95": 0.8298,
+    "precision": 0.8693,
+    "recall": 0.8428
+  },
+  "per_class_AP50": {
+    "bolts_m8": 0.855,
+    "nuts_m8": 0.906,
+    "washers_m8": 0.842,
+    "bearings_6204": 0.891,
+    "oil_seals": 0.859,
+    "circlips": 0.821,
+    "cable_ties": 0.943,
+    "wiring_harness": 0.948,
+    "connectors": 0.94,
+    "motor_controller": 0.886,
+    "hall_sensors": 0.942,
+    "bms_board": 0.914,
+    "brake_pads": 0.986,
+    "disc_rotors": 0.992,
+    "brake_fluid": 0.973,
+    "battery_cells": 0.987,
+    "cell_holders": 0.987,
+    "nickel_strips": 0.979
+  },
+  "train_minutes": 45.2,
+  "onnx_mb": 10.58
+}

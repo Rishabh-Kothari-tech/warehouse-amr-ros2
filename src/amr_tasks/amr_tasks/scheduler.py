@@ -193,3 +193,62 @@ def optimal_plan(orders: Sequence[Order], start: str, end: Optional[str], dist: 
         method = 'greedy + local search'
     assert _is_feasible(stops, len(orders), capacity), 'internal error: infeasible plan'
     return _to_steps(orders, stops, end), _route_cost(orders, stops, start, end, dist), method
+
+
+# ---------------------------------------------------------------- fleet allocation
+def fleet_plan(orders: Sequence[Order], starts: Dict[str, str], end: Optional[str], dist: DistanceFn,
+               capacity: int = 2, total_weight: float = 0.1):
+    """Split orders across several robots that drive in parallel.
+
+    `starts` maps robot name -> its start location. Every assignment of orders to robots is
+    enumerated (robots ** orders, at most 3 ** 7 = 2187 here) and each robot's share is sequenced
+    with `optimal_plan`, memoised per (robot, subset). The objective is the makespan (the longest
+    single-robot route, i.e. when the last robot finishes) plus a small weight on total distance,
+    so work is spread out but no robot takes a needless detour.
+
+    Returns (plans, makespan, total, method) with plans = {robot: (steps, cost)} for robots that got
+    at least one order.
+    """
+    robots = list(starts)
+    n = len(orders)
+    if not robots:
+        raise ValueError('no robots available')
+    if n == 0:
+        return {}, 0.0, 0.0, 'trivial'
+    if len(robots) ** n > 50000:  # large: greedy, give each order to the robot whose route grows least
+        shares: Dict[str, List[int]] = {r: [] for r in robots}
+        for i in range(n):
+            def growth(r):
+                sub = [orders[j] for j in shares[r] + [i]]
+                return optimal_plan(sub, starts[r], end, dist, capacity)[1]
+            shares[min(robots, key=growth)].append(i)
+        plans = {r: optimal_plan([orders[j] for j in idx], starts[r], end, dist, capacity)[:2]
+                 for r, idx in shares.items() if idx}
+        costs = [c for _, c in plans.values()]
+        return plans, max(costs), sum(costs), 'greedy fleet'
+
+    memo: Dict[tuple, tuple] = {}
+
+    def solve(robot, mask):
+        key = (robot, mask)
+        if key not in memo:
+            sub = [orders[i] for i in range(n) if mask >> i & 1]
+            steps, cost, _ = optimal_plan(sub, starts[robot], end, dist, capacity)
+            memo[key] = (steps, cost)
+        return memo[key]
+
+    best = None
+    m = len(robots)
+    for code in range(m ** n):
+        masks = [0] * m
+        c = code
+        for i in range(n):
+            masks[c % m] |= 1 << i
+            c //= m
+        costs = [solve(robots[k], masks[k])[1] if masks[k] else 0.0 for k in range(m)]
+        score = max(costs) + total_weight * sum(costs)
+        if best is None or score < best[0] - 1e-9:
+            best = (score, masks, costs)
+    _, masks, costs = best
+    plans = {robots[k]: solve(robots[k], masks[k]) for k in range(m) if masks[k]}
+    return plans, max(costs), sum(costs), f'exact fleet allocation ({m} robots)'

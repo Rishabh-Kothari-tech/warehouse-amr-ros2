@@ -1,7 +1,8 @@
 """Live operations dashboard for the warehouse AMR: http://localhost:8765
 
-  - live map: SLAM map, stations, robot pose and heading, Nav2 global plan, recent trail
-  - robot card: state, battery, cargo, current mission
+  - live map: SLAM map, stations, every robot's pose and heading, Nav2 global plans, recent trails
+  - robot cards: state, battery, cargo, current mission (one per robot in a fleet)
+  - shelf camera: the last pick check, with the detector's boxes and the verdict
   - command box: plain-English requests, published to /agent/command (needs agent_node)
   - event feed: agent intents, tool calls, mission progress, replies
   - KPIs from the agent decision log: missions, success rate, distance, mission time, agent latency,
@@ -24,6 +25,7 @@ import yaml
 from nav_msgs.msg import Path as NavPath
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
+from sensor_msgs.msg import CompressedImage
 from std_msgs.msg import String
 
 from amr_dashboard.page import PAGE
@@ -94,9 +96,14 @@ class Dashboard(Node):
         super().__init__('amr_dashboard')
         self.declare_parameter('port', 8765)
         self.declare_parameter('map_yaml', str(Path.home() / 'warehouse_amr_ws/maps/warehouse_map_v4.yaml'))
+        self.declare_parameter('robots', [''])
         self.lock = threading.Lock()
-        self.status, self.stations, self.plan = {}, [], []
-        self.trail = deque(maxlen=400)
+        self.status, self.stations = {}, []
+        self.names = [n for n in self.get_parameter('robots').value if n] or ['']
+        self.plans = {self._label(n): [] for n in self.names}
+        self.trails = {self._label(n): deque(maxlen=400) for n in self.names}
+        self.vision, self.camera_jpg = {}, {}
+        self._last_msgs = {}
         self.events = deque(maxlen=80)
         self.kpis, self._kpi_t = {}, 0.0
         self._load_map(Path(self.get_parameter('map_yaml').value))
@@ -104,9 +111,18 @@ class Dashboard(Node):
         self.create_subscription(String, '/warehouse/status', self._on_status, 10)
         self.create_subscription(String, '/agent/events', self._on_event, 50)
         self.create_subscription(String, '/agent/response', self._on_response, 10)
-        self.create_subscription(NavPath, '/plan', self._on_plan, 5)
+        for ns in self.names:
+            pre, label = (f'/{ns}' if ns else ''), self._label(ns)
+            self.create_subscription(NavPath, f'{pre}/plan', lambda m, r=label: self._on_plan(r, m), 5)
+            self.create_subscription(String, f'{pre}/perception/last', lambda m, r=label: self._on_vision(r, m), 10)
+            self.create_subscription(CompressedImage, f'{pre}/perception/annotated',
+                                     lambda m, r=label: self._on_camera(r, m), 2)
         self._stations_client = self.create_client(ListStations, '/warehouse/list_stations')
         self.create_timer(2.0, self._fetch_stations)
+
+    @staticmethod
+    def _label(ns):
+        return ns or 'amr'
 
     # ---- data ------------------------------------------------------------
     def _load_map(self, yaml_path: Path):
@@ -133,16 +149,25 @@ class Dashboard(Node):
         with self.lock:
             self.events.appendleft({'t': time.strftime('%H:%M:%S'), 'kind': kind, 'text': text})
 
+    def _robots_of(self, st):
+        return st.get('robots') or [dict(st, name=st.get('name', 'amr'))]
+
     def _on_status(self, msg):
         st = json.loads(msg.data)
+        new_msgs = []
         with self.lock:
-            prev = self.status
             self.status = st
-            if st.get('x') is not None:
-                if not self.trail or math.hypot(st['x'] - self.trail[-1][0], st['y'] - self.trail[-1][1]) > 0.05:
-                    self.trail.append((round(st['x'], 2), round(st['y'], 2)))
-        if prev.get('last_message') != st.get('last_message') and st.get('last_message'):
-            self._event('robot', st['last_message'])
+            for r in self._robots_of(st):
+                name = r.get('name', 'amr')
+                trail = self.trails.setdefault(name, deque(maxlen=400))
+                if r.get('x') is not None and (not trail or math.hypot(r['x'] - trail[-1][0], r['y'] - trail[-1][1]) > 0.05):
+                    trail.append((round(r['x'], 2), round(r['y'], 2)))
+                if r.get('last_message') and self._last_msgs.get(name) != r['last_message']:
+                    self._last_msgs[name] = r['last_message']
+                    new_msgs.append((name, r['last_message']))
+        fleet = len(self._robots_of(st)) > 1
+        for name, text in new_msgs:
+            self._event('robot', f'[{name}] {text}' if fleet else text)
 
     def _on_event(self, msg):
         e = json.loads(msg.data)
@@ -163,18 +188,43 @@ class Dashboard(Node):
         self._event('reply', r.get('reply', ''))
         self._kpi_t = 0.0  # refresh KPIs
 
-    def _on_plan(self, msg):
+    def _on_plan(self, robot, msg):
         pts = [(round(p.pose.position.x, 2), round(p.pose.position.y, 2)) for p in msg.poses[::3]]
         with self.lock:
-            self.plan = pts
+            self.plans[robot] = pts
+
+    def _on_vision(self, robot, msg):
+        v = json.loads(msg.data)
+        v['robot'], v['t'] = robot, time.strftime('%H:%M:%S')
+        with self.lock:
+            self.vision[robot] = v
+            self.vision['_latest'] = robot
+        verdict = 'seen' if v.get('found') else 'NOT on the shelf'
+        self._event('vision', f'[{robot}] {v.get("item")} at {v.get("station")}: {verdict} '
+                              f'({v.get("confidence", 0):.2f}, {v.get("latency_ms", 0):.0f} ms)')
+
+    def _on_camera(self, robot, msg):
+        with self.lock:
+            self.camera_jpg[robot] = bytes(msg.data)
 
     def state(self):
         if time.monotonic() - self._kpi_t > 5.0:
             self.kpis, self._kpi_t = compute_kpis(), time.monotonic()
         with self.lock:
-            return {'status': self.status, 'stations': self.stations, 'plan': self.plan,
-                    'trail': list(self.trail)[-200:], 'events': list(self.events)[:40], 'kpis': self.kpis,
+            robots = self._robots_of(self.status) if self.status else []
+            latest = self.vision.get('_latest')
+            return {'status': self.status, 'robots': robots, 'stations': self.stations,
+                    'plans': {k: v for k, v in self.plans.items()},
+                    'trails': {k: list(v)[-200:] for k, v in self.trails.items()},
+                    'vision': self.vision.get(latest) if latest else None,
+                    'events': list(self.events)[:40], 'kpis': self.kpis,
                     'map': self.map_meta, 'server_time': time.strftime('%H:%M:%S')}
+
+    def camera(self, robot):
+        with self.lock:
+            if robot == 'latest':
+                robot = self.vision.get('_latest')
+            return self.camera_jpg.get(robot)
 
     def command(self, text):
         text = text.strip()[:300]
@@ -203,6 +253,9 @@ def make_handler(dash: Dashboard):
                 self._send(200, json.dumps(dash.state()).encode(), 'application/json')
             elif self.path.startswith('/map.png'):
                 self._send(200, dash.map_png, 'image/png')
+            elif self.path.startswith('/camera/'):
+                jpg = dash.camera(self.path.split('/')[2].split('.')[0].split('?')[0])
+                self._send(200, jpg, 'image/jpeg') if jpg else self._send(404, b'no image yet', 'text/plain')
             else:
                 self._send(404, b'not found', 'text/plain')
 

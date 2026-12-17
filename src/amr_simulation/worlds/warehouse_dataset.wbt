@@ -1,0 +1,1022 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+
+WorldInfo {
+  title "IITGN Warehouse - synthetic data rig"
+  basicTimeStep 20
+  contactProperties [
+    # Frictionless contact for the passive ball casters (default floor vs "caster")
+    ContactProperties {
+      material2 "caster"
+      coulombFriction [ 0 ]
+    }
+  ]
+}
+
+Viewpoint {
+  orientation -0.3878 0.3878 0.8362 1.7488
+  position 0 -10.5 13
+}
+
+TexturedBackground {
+}
+
+DEF RIG_BG_LIGHT TexturedBackgroundLight {
+}
+
+# ---------------- building ----------------
+Solid {
+  translation 0.000 0.000 -0.050
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.62 0.63 0.6 roughness 1 metalness 0 }
+      geometry Box { size 13.000 11.000 0.100 }
+    }
+  ]
+  name "warehouse_floor"
+  boundingObject Box { size 13.000 11.000 0.100 }
+}
+Solid {
+  translation 0.000 5.000 0.600
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.82 0.82 0.78 roughness 0.9 metalness 0 }
+      geometry Box { size 12.150 0.150 1.200 }
+    }
+  ]
+  name "wall_north"
+  boundingObject Box { size 12.150 0.150 1.200 }
+}
+Solid {
+  translation 0.000 -5.000 0.600
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.82 0.82 0.78 roughness 0.9 metalness 0 }
+      geometry Box { size 12.150 0.150 1.200 }
+    }
+  ]
+  name "wall_south"
+  boundingObject Box { size 12.150 0.150 1.200 }
+}
+Solid {
+  translation 6.000 0.000 0.600
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.82 0.82 0.78 roughness 0.9 metalness 0 }
+      geometry Box { size 0.150 10.000 1.200 }
+    }
+  ]
+  name "wall_east"
+  boundingObject Box { size 0.150 10.000 1.200 }
+}
+Solid {
+  translation -6.000 0.000 0.600
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.82 0.82 0.78 roughness 0.9 metalness 0 }
+      geometry Box { size 0.150 10.000 1.200 }
+    }
+  ]
+  name "wall_west"
+  boundingObject Box { size 0.150 10.000 1.200 }
+}
+Solid {
+  translation 3.600 4.200 1.500
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.75 0.75 roughness 0.7 metalness 0 }
+      geometry Box { size 0.350 0.350 3.000 }
+    }
+  ]
+  name "pillar_1"
+  boundingObject Box { size 0.350 0.350 3.000 }
+}
+Solid {
+  translation -2.400 -4.100 1.500
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.75 0.75 0.75 roughness 0.7 metalness 0 }
+      geometry Box { size 0.350 0.350 3.000 }
+    }
+  ]
+  name "pillar_2"
+  boundingObject Box { size 0.350 0.350 3.000 }
+}
+
+# ---------------- racking ----------------
+Solid {
+  translation -3.000 3.900 0.900
+  children [
+    Pose { translation 0 0 -0.675 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.45 0.28 roughness 0.9 } geometry Box { size 2.74 0.76 0.45 } } ] }
+    Pose { translation 0 0 -0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.00 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.88 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation -1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation -1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+  ]
+  name "rack_A1"
+  boundingObject Box { size 2.80 0.80 1.80 }
+}
+Solid {
+  translation 1.400 3.900 0.900
+  children [
+    Pose { translation 0 0 -0.675 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.45 0.28 roughness 0.9 } geometry Box { size 2.74 0.76 0.45 } } ] }
+    Pose { translation 0 0 -0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.00 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.88 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation -1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation -1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+  ]
+  name "rack_A2"
+  boundingObject Box { size 2.80 0.80 1.80 }
+}
+Solid {
+  translation -3.000 1.300 0.900
+  children [
+    Pose { translation 0 0 -0.675 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.45 0.28 roughness 0.9 } geometry Box { size 2.74 0.76 0.45 } } ] }
+    Pose { translation 0 0 -0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.00 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.88 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation -1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation -1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+  ]
+  name "rack_B1"
+  boundingObject Box { size 2.80 0.80 1.80 }
+}
+Solid {
+  translation 1.400 1.300 0.900
+  children [
+    Pose { translation 0 0 -0.675 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.45 0.28 roughness 0.9 } geometry Box { size 2.74 0.76 0.45 } } ] }
+    Pose { translation 0 0 -0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.00 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.88 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation -1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation -1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+  ]
+  name "rack_B2"
+  boundingObject Box { size 2.80 0.80 1.80 }
+}
+Solid {
+  translation -3.000 -1.300 0.900
+  children [
+    Pose { translation 0 0 -0.675 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.45 0.28 roughness 0.9 } geometry Box { size 2.74 0.76 0.45 } } ] }
+    Pose { translation 0 0 -0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.00 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.88 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation -1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation -1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+  ]
+  name "rack_C1"
+  boundingObject Box { size 2.80 0.80 1.80 }
+}
+Solid {
+  translation 1.400 -1.300 0.900
+  children [
+    Pose { translation 0 0 -0.675 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.45 0.28 roughness 0.9 } geometry Box { size 2.74 0.76 0.45 } } ] }
+    Pose { translation 0 0 -0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.00 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation 0 0 0.88 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.45 0.1 roughness 0.5 } geometry Box { size 2.80 0.82 0.05 } } ] }
+    Pose { translation -1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation -1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 0.00 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 -0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+    Pose { translation 1.36 0.36 0 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.25 0.6 roughness 0.4 } geometry Box { size 0.08 0.08 1.80 } } ] }
+  ]
+  name "rack_C2"
+  boundingObject Box { size 2.80 0.80 1.80 }
+}
+
+# ---------------- stations ----------------
+Solid {
+  translation 5.300 2.600 0.450
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.15 0.6 0.3 roughness 0.7 metalness 0 }
+      geometry Box { size 0.800 1.400 0.900 }
+    }
+  ]
+  name "packing_station_fixture"
+  boundingObject Box { size 0.800 1.400 0.900 }
+}
+Pose {
+  translation 4.000 2.600 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.4 0.85 0.55 roughness 1 } geometry Plane { size 0.90 0.90 } } ]
+}
+Solid {
+  translation 5.300 -3.400 0.450
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.2 0.45 0.75 roughness 0.7 metalness 0 }
+      geometry Box { size 0.800 1.400 0.900 }
+    }
+  ]
+  name "shipping_dock_fixture"
+  boundingObject Box { size 0.800 1.400 0.900 }
+}
+Pose {
+  translation 4.000 -3.400 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.45 0.7 1 roughness 1 } geometry Plane { size 0.90 0.90 } } ]
+}
+Solid {
+  translation -5.700 -3.400 0.250
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.95 0.8 0.1 roughness 0.7 metalness 0 }
+      geometry Box { size 0.300 0.600 0.500 }
+    }
+  ]
+  name "charging_dock_fixture"
+  boundingObject Box { size 0.300 0.600 0.500 }
+}
+Pose {
+  translation -4.700 -3.400 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 1 1 0.35 roughness 1 } geometry Plane { size 0.90 0.90 } } ]
+}
+Pose {
+  translation -3.000 2.600 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.95 0.75 0.2 roughness 1 } geometry Plane { size 0.70 0.50 } } ]
+}
+Pose {
+  translation 1.400 2.600 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.95 0.75 0.2 roughness 1 } geometry Plane { size 0.70 0.50 } } ]
+}
+Pose {
+  translation -3.000 0.000 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.95 0.75 0.2 roughness 1 } geometry Plane { size 0.70 0.50 } } ]
+}
+Pose {
+  translation 1.400 0.000 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.95 0.75 0.2 roughness 1 } geometry Plane { size 0.70 0.50 } } ]
+}
+Pose {
+  translation -3.000 -2.600 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.95 0.75 0.2 roughness 1 } geometry Plane { size 0.70 0.50 } } ]
+}
+Pose {
+  translation 1.400 -2.600 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.95 0.75 0.2 roughness 1 } geometry Plane { size 0.70 0.50 } } ]
+}
+Pose {
+  translation 4.500 1.000 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.85 0.85 0.88 roughness 1 } geometry Plane { size 0.80 0.60 } } ]
+}
+Pose {
+  translation 4.500 0.000 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.85 0.85 0.88 roughness 1 } geometry Plane { size 0.80 0.60 } } ]
+}
+Pose {
+  translation 4.500 -1.000 0.002
+  children [ Shape { appearance PBRAppearance { baseColor 0.85 0.85 0.88 roughness 1 } geometry Plane { size 0.80 0.60 } } ]
+}
+
+# ---------------- products (recognisable totes) ----------------
+DEF T_rack_A1_0_0 Solid {
+  translation -3.900 3.900 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bolts_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_0_0"
+  model "bolts_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.118 0.235 ]
+}
+DEF T_rack_A1_0_1 Solid {
+  translation -3.900 3.900 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bolts_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_0_1"
+  model "bolts_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.118 0.263 ]
+}
+DEF T_rack_A1_0_2 Solid {
+  translation -3.900 3.900 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bolts_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_0_2"
+  model "bolts_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.118 0.290 ]
+}
+DEF T_rack_A1_1_0 Solid {
+  translation -3.000 3.900 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_nuts_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_1_0"
+  model "nuts_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.118 0.318 ]
+}
+DEF T_rack_A1_1_1 Solid {
+  translation -3.000 3.900 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_nuts_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_1_1"
+  model "nuts_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.118 0.345 ]
+}
+DEF T_rack_A1_1_2 Solid {
+  translation -3.000 3.900 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_nuts_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_1_2"
+  model "nuts_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.118 0.373 ]
+}
+DEF T_rack_A1_2_0 Solid {
+  translation -2.100 3.900 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_washers_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_2_0"
+  model "washers_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.216 0.400 ]
+}
+DEF T_rack_A1_2_1 Solid {
+  translation -2.100 3.900 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_washers_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_2_1"
+  model "washers_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.216 0.427 ]
+}
+DEF T_rack_A1_2_2 Solid {
+  translation -2.100 3.900 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_washers_m8.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A1_2_2"
+  model "washers_m8"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.216 0.455 ]
+}
+DEF T_rack_A2_0_0 Solid {
+  translation 0.500 3.900 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bearings_6204.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_0_0"
+  model "bearings_6204"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.216 0.482 ]
+}
+DEF T_rack_A2_0_1 Solid {
+  translation 0.500 3.900 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bearings_6204.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_0_1"
+  model "bearings_6204"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.216 0.510 ]
+}
+DEF T_rack_A2_0_2 Solid {
+  translation 0.500 3.900 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bearings_6204.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_0_2"
+  model "bearings_6204"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.216 0.537 ]
+}
+DEF T_rack_A2_1_0 Solid {
+  translation 1.400 3.900 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_oil_seals.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_1_0"
+  model "oil_seals"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.314 0.565 ]
+}
+DEF T_rack_A2_1_1 Solid {
+  translation 1.400 3.900 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_oil_seals.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_1_1"
+  model "oil_seals"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.314 0.592 ]
+}
+DEF T_rack_A2_1_2 Solid {
+  translation 1.400 3.900 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_oil_seals.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_1_2"
+  model "oil_seals"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.314 0.620 ]
+}
+DEF T_rack_A2_2_0 Solid {
+  translation 2.300 3.900 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_circlips.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_2_0"
+  model "circlips"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.314 0.647 ]
+}
+DEF T_rack_A2_2_1 Solid {
+  translation 2.300 3.900 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_circlips.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_2_1"
+  model "circlips"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.314 0.675 ]
+}
+DEF T_rack_A2_2_2 Solid {
+  translation 2.300 3.900 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_circlips.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_A2_2_2"
+  model "circlips"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.314 0.702 ]
+}
+DEF T_rack_B1_0_0 Solid {
+  translation -3.900 1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_cable_ties.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_0_0"
+  model "cable_ties"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.412 0.729 ]
+}
+DEF T_rack_B1_0_1 Solid {
+  translation -3.900 1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_cable_ties.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_0_1"
+  model "cable_ties"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.412 0.757 ]
+}
+DEF T_rack_B1_0_2 Solid {
+  translation -3.900 1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_cable_ties.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_0_2"
+  model "cable_ties"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.412 0.784 ]
+}
+DEF T_rack_B1_1_0 Solid {
+  translation -3.000 1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_wiring_harness.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_1_0"
+  model "wiring_harness"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.412 0.812 ]
+}
+DEF T_rack_B1_1_1 Solid {
+  translation -3.000 1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_wiring_harness.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_1_1"
+  model "wiring_harness"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.412 0.251 ]
+}
+DEF T_rack_B1_1_2 Solid {
+  translation -3.000 1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_wiring_harness.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_1_2"
+  model "wiring_harness"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.412 0.278 ]
+}
+DEF T_rack_B1_2_0 Solid {
+  translation -2.100 1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_connectors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_2_0"
+  model "connectors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.510 0.306 ]
+}
+DEF T_rack_B1_2_1 Solid {
+  translation -2.100 1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_connectors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_2_1"
+  model "connectors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.510 0.333 ]
+}
+DEF T_rack_B1_2_2 Solid {
+  translation -2.100 1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_connectors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B1_2_2"
+  model "connectors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.510 0.361 ]
+}
+DEF T_rack_B2_0_0 Solid {
+  translation 0.500 1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_motor_controller.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_0_0"
+  model "motor_controller"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.510 0.388 ]
+}
+DEF T_rack_B2_0_1 Solid {
+  translation 0.500 1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_motor_controller.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_0_1"
+  model "motor_controller"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.510 0.416 ]
+}
+DEF T_rack_B2_0_2 Solid {
+  translation 0.500 1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_motor_controller.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_0_2"
+  model "motor_controller"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.510 0.443 ]
+}
+DEF T_rack_B2_1_0 Solid {
+  translation 1.400 1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_hall_sensors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_1_0"
+  model "hall_sensors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.608 0.471 ]
+}
+DEF T_rack_B2_1_1 Solid {
+  translation 1.400 1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_hall_sensors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_1_1"
+  model "hall_sensors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.608 0.498 ]
+}
+DEF T_rack_B2_1_2 Solid {
+  translation 1.400 1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_hall_sensors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_1_2"
+  model "hall_sensors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.608 0.525 ]
+}
+DEF T_rack_B2_2_0 Solid {
+  translation 2.300 1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bms_board.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_2_0"
+  model "bms_board"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.608 0.553 ]
+}
+DEF T_rack_B2_2_1 Solid {
+  translation 2.300 1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bms_board.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_2_1"
+  model "bms_board"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.608 0.580 ]
+}
+DEF T_rack_B2_2_2 Solid {
+  translation 2.300 1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_bms_board.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_B2_2_2"
+  model "bms_board"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.608 0.608 ]
+}
+DEF T_rack_C1_0_0 Solid {
+  translation -3.900 -1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_brake_pads.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_0_0"
+  model "brake_pads"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.706 0.635 ]
+}
+DEF T_rack_C1_0_1 Solid {
+  translation -3.900 -1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_brake_pads.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_0_1"
+  model "brake_pads"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.706 0.663 ]
+}
+DEF T_rack_C1_0_2 Solid {
+  translation -3.900 -1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_brake_pads.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_0_2"
+  model "brake_pads"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.706 0.690 ]
+}
+DEF T_rack_C1_1_0 Solid {
+  translation -3.000 -1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_disc_rotors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_1_0"
+  model "disc_rotors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.706 0.718 ]
+}
+DEF T_rack_C1_1_1 Solid {
+  translation -3.000 -1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_disc_rotors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_1_1"
+  model "disc_rotors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.706 0.745 ]
+}
+DEF T_rack_C1_1_2 Solid {
+  translation -3.000 -1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_disc_rotors.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_1_2"
+  model "disc_rotors"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.706 0.773 ]
+}
+DEF T_rack_C1_2_0 Solid {
+  translation -2.100 -1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_brake_fluid.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_2_0"
+  model "brake_fluid"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.804 0.800 ]
+}
+DEF T_rack_C1_2_1 Solid {
+  translation -2.100 -1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_brake_fluid.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_2_1"
+  model "brake_fluid"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.804 0.239 ]
+}
+DEF T_rack_C1_2_2 Solid {
+  translation -2.100 -1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_brake_fluid.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C1_2_2"
+  model "brake_fluid"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.804 0.267 ]
+}
+DEF T_rack_C2_0_0 Solid {
+  translation 0.500 -1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_battery_cells.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_0_0"
+  model "battery_cells"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.804 0.294 ]
+}
+DEF T_rack_C2_0_1 Solid {
+  translation 0.500 -1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_battery_cells.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_0_1"
+  model "battery_cells"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.804 0.322 ]
+}
+DEF T_rack_C2_0_2 Solid {
+  translation 0.500 -1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_battery_cells.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_0_2"
+  model "battery_cells"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.804 0.349 ]
+}
+DEF T_rack_C2_1_0 Solid {
+  translation 1.400 -1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_cell_holders.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_1_0"
+  model "cell_holders"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.157 0.902 0.376 ]
+}
+DEF T_rack_C2_1_1 Solid {
+  translation 1.400 -1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_cell_holders.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_1_1"
+  model "cell_holders"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.314 0.902 0.404 ]
+}
+DEF T_rack_C2_1_2 Solid {
+  translation 1.400 -1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_cell_holders.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_1_2"
+  model "cell_holders"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.471 0.902 0.431 ]
+}
+DEF T_rack_C2_2_0 Solid {
+  translation 2.300 -1.300 0.525
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_nickel_strips.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_2_0"
+  model "nickel_strips"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.627 0.902 0.459 ]
+}
+DEF T_rack_C2_2_1 Solid {
+  translation 2.300 -1.300 1.075
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_nickel_strips.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_2_1"
+  model "nickel_strips"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.784 0.902 0.486 ]
+}
+DEF T_rack_C2_2_2 Solid {
+  translation 2.300 -1.300 1.625
+  children [
+    Shape {
+      appearance PBRAppearance { baseColorMap ImageTexture { url [ "textures/sku_nickel_strips.png" ] } roughness 0.8 metalness 0 }
+      geometry Box { size 0.50 0.40 0.30 }
+    }
+  ]
+  name "tote_rack_C2_2_2"
+  model "nickel_strips"
+  boundingObject Box { size 0.50 0.40 0.30 }
+  recognitionColors [ 0.941 0.902 0.514 ]
+}
+
+# Synthetic data rig
+DEF DATASET_RIG Robot {
+  translation 0 0 0.72
+  name "DatasetRig"
+  controller "<extern>"
+  supervisor TRUE
+  children [
+    Camera {
+      name "front_camera"
+      fieldOfView 2.0
+      width 640
+      height 480
+      near 0.05
+      recognition Recognition { maxRange 8 occlusion 0 frameThickness 0 segmentation TRUE }
+    }
+  ]
+}
+DEF RIG_SUN DirectionalLight { direction 0.3 0.4 -1 intensity 0.6 castShadows FALSE }

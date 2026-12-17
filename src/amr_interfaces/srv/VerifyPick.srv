@@ -1,0 +1,9 @@
+# Look at the shelf with the robot's camera and check that `item` is physically there before picking it.
+string station
+string item
+---
+bool found
+float32 confidence        # detector confidence for `item` (0 if not seen)
+string message
+string[] seen             # SKUs detected in the frame
+float32 latency_ms        # camera frame wait + inference

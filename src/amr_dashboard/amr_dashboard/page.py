@@ -21,7 +21,8 @@ PAGE = r"""<!DOCTYPE html>
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; margin-right: 6px; }
   .dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); }
   #conn { font: 12px var(--mono); color: var(--muted); }
-  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; padding: 16px 20px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; padding: 16px 20px; align-items: start; }
+  main > .panel:first-child { position: sticky; top: 16px; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
   .panel h2 { margin: 0; padding: 10px 14px; font-size: 11px; font-weight: 600; letter-spacing: .12em;
               text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -30,13 +31,21 @@ PAGE = r"""<!DOCTYPE html>
   .legend { display: flex; gap: 14px; flex-wrap: wrap; padding: 0 14px 12px; font-size: 12px; color: var(--muted); }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   .side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-  .robot { padding: 14px; display: grid; gap: 12px; }
+  .robot { padding: 12px 14px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+  .robot:last-child { border-bottom: 0; }
+  .rname { font: 600 13px var(--mono); }
+  .robot .row .val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 230px; }
+  .cam img { width: 100%; display: block; border-radius: 6px; background: #0b0d10; min-height: 60px; }
+  .cam { padding: 12px; display: grid; gap: 8px; }
+  #cam:not([src]) { display: none; }
+  .verdict { font: 600 12.5px var(--mono); } .verdict.ok { color: var(--green); } .verdict.bad { color: var(--red); }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
   .label { color: var(--muted); font-size: 12px; }
   .val { font: 13px var(--mono); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .state { font: 600 12px var(--mono); padding: 3px 10px; border-radius: 99px; background: var(--panel-2); text-transform: uppercase; }
   .state.idle { color: var(--muted); } .state.navigating { color: var(--teal); } .state.picking, .state.dropping { color: var(--amber); }
   .state.charging { color: var(--blue); } .state.error { color: var(--red); }
+  .state.verifying { color: var(--violet); } .state.returning { color: var(--teal); }
   .bar { height: 8px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
   .bar > div { height: 100%; background: var(--green); transition: width .4s, background .4s; }
   .chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
@@ -56,6 +65,7 @@ PAGE = r"""<!DOCTYPE html>
   #feed .k { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding-top: 2px; }
   .k.you { color: var(--amber); } .k.intent { color: var(--violet); } .k.plan { color: var(--teal); }
   .k.robot { color: var(--muted); } .k.reply { color: var(--green); } .k.verifier { color: var(--red); } .k.tool { color: var(--blue); }
+  .k.vision { color: var(--violet); }
   .kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .kpi { padding: 12px 14px; }
   .kpi .n { font: 600 24px var(--mono); }
@@ -76,24 +86,19 @@ PAGE = r"""<!DOCTYPE html>
     <h2>Live map</h2>
     <div id="mapwrap"><canvas id="map"></canvas></div>
     <div class="legend">
-      <span><i style="background:var(--amber)"></i>robot</span><span><i style="background:var(--teal)"></i>Nav2 plan</span>
+      <span id="robotlegend"><i style="background:var(--amber)"></i>robot</span><span><i style="border:1px dashed #cfd5dc"></i>Nav2 plan</span>
       <span><i style="background:#d9772b"></i>rack pick face</span><span><i style="background:var(--green)"></i>packing</span>
       <span><i style="background:var(--blue)"></i>shipping</span><span><i style="background:#e8c547"></i>charger</span>
     </div>
   </section>
   <div class="side">
     <section class="panel">
-      <h2>Robot</h2>
-      <div class="robot">
-        <div class="row"><span class="state idle" id="state">—</span><span class="val" id="near">—</span></div>
-        <div>
-          <div class="row"><span class="label">Battery</span><span class="val" id="batt">—</span></div>
-          <div class="bar"><div id="battbar" style="width:0%"></div></div>
-        </div>
-        <div class="row"><span class="label">Carrying</span><span class="chips" id="cargo"></span></div>
-        <div class="row"><span class="label">Mission</span><span class="val" id="mission">—</span></div>
-        <div class="row"><span class="label">Pose</span><span class="val" id="pose">—</span></div>
-      </div>
+      <h2 id="robotstitle">Robot</h2>
+      <div id="robots"></div>
+    </section>
+    <section class="panel">
+      <h2>Shelf camera · last pick check</h2>
+      <div class="cam"><img id="cam" alt="Last shelf check: camera frame with detected products"><div class="verdict" id="verdict">no check yet</div></div>
     </section>
     <section class="panel">
       <h2>Command</h2>
@@ -116,7 +121,8 @@ PAGE = r"""<!DOCTYPE html>
 </main>
 <script>
 const EX = ["bring bolts and bearings to packing", "brake pads and battery cells to shipping",
-            "go to rack B2", "go charge", "how is the battery?"];
+            "bolts, brake pads and hall sensors to packing", "I need circlips at packing", "go charge", "how are the robots?"];
+const RC = ["#f2a93b", "#3cc5b4", "#a68bf0", "#5b8def"];
 const COLORS = {shelf: "#d9772b", packing: "#5cc27a", shipping: "#5b8def", charger: "#e8c547", home: "#8b94a0"};
 const $ = id => document.getElementById(id);
 const cv = $("map"), ctx = cv.getContext("2d");
@@ -142,17 +148,19 @@ function draw() {
   ctx.filter = "invert(1) brightness(0.55) contrast(1.6)";
   ctx.drawImage(img, 0, 0, cv.width, cv.height); ctx.filter = "none";
   const lw = Math.max(1.5, k * 0.6);
-  // trail
-  if (S.trail.length > 1) {
-    ctx.strokeStyle = "rgba(242,169,59,.28)"; ctx.lineWidth = lw * 1.6; ctx.beginPath();
-    S.trail.forEach(([x, y], i) => { const [px, py] = toPx(x, y, m, k); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke();
-  }
-  // plan
-  if (S.plan.length > 1 && S.status.state === "navigating") {
-    ctx.strokeStyle = "#3cc5b4"; ctx.setLineDash([lw * 3, lw * 2]); ctx.lineWidth = lw * 1.3; ctx.beginPath();
-    S.plan.forEach(([x, y], i) => { const [px, py] = toPx(x, y, m, k); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
-    ctx.stroke(); ctx.setLineDash([]);
-  }
+  const robots = S.robots || [];
+  robots.forEach((r, i) => {
+    const col = RC[i % RC.length], tr = (S.trails || {})[r.name] || [], pl = (S.plans || {})[r.name] || [];
+    if (tr.length > 1) {
+      ctx.strokeStyle = col + "55"; ctx.lineWidth = lw * 1.6; ctx.beginPath();
+      tr.forEach(([x, y], j) => { const [px, py] = toPx(x, y, m, k); j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke();
+    }
+    if (pl.length > 1 && (r.state === "navigating" || r.state === "returning")) {
+      ctx.strokeStyle = col; ctx.setLineDash([lw * 3, lw * 2]); ctx.lineWidth = lw * 1.3; ctx.beginPath();
+      pl.forEach(([x, y], j) => { const [px, py] = toPx(x, y, m, k); j ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+  });
   // stations
   ctx.font = `${Math.max(10, k * 4.2)}px system-ui`; ctx.textAlign = "center";
   S.stations.forEach(s => {
@@ -161,28 +169,49 @@ function draw() {
     ctx.beginPath(); ctx.arc(px, py, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     ctx.fillStyle = "#cfd5dc"; ctx.fillText(s.name.replace("_station", "").replace("_dock", ""), px, py - r - 4);
   });
-  // robot
-  const st = S.status;
-  if (st.x != null) {
-    const [px, py] = toPx(st.x, st.y, m, k), a = -st.yaw_deg * Math.PI / 180, r = k * 6;
+  // robots
+  robots.forEach((r, i) => {
+    if (r.x == null) return;
+    const col = RC[i % RC.length], [px, py] = toPx(r.x, r.y, m, k), a = -r.yaw_deg * Math.PI / 180, rr = k * 6;
     ctx.save(); ctx.translate(px, py); ctx.rotate(a);
-    ctx.shadowColor = "#f2a93b"; ctx.shadowBlur = 14; ctx.fillStyle = "#f2a93b";
-    ctx.beginPath(); ctx.moveTo(r * 1.25, 0); ctx.lineTo(-r * .8, r * .8); ctx.lineTo(-r * .45, 0); ctx.lineTo(-r * .8, -r * .8); ctx.closePath(); ctx.fill();
+    ctx.shadowColor = col; ctx.shadowBlur = 14; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(rr * 1.25, 0); ctx.lineTo(-rr * .8, rr * .8); ctx.lineTo(-rr * .45, 0); ctx.lineTo(-rr * .8, -rr * .8); ctx.closePath(); ctx.fill();
     ctx.restore();
-  }
+  });
+  if (robots.length > 1) robots.forEach((r, i) => {  // labels last, outlined, so a neighbour never hides them
+    if (r.x == null) return;
+    const [px, py] = toPx(r.x, r.y, m, k), rr = k * 6;
+    ctx.font = `600 ${Math.max(10, k * 4)}px ui-monospace, monospace`; ctx.textAlign = "right";
+    ctx.lineWidth = 3; ctx.strokeStyle = "#0b0d10"; ctx.strokeText(r.name, px - rr * 1.6, py + 4);
+    ctx.fillStyle = RC[i % RC.length]; ctx.fillText(r.name, px - rr * 1.6, py + 4); ctx.textAlign = "center";
+  });
 }
 
 function render() {
-  const st = S.status || {};
+  const robots = S.robots || [];
   $("mapname").textContent = S.map.name;
-  const s = $("state"); s.textContent = st.state || "offline"; s.className = "state " + (st.state || "error");
-  $("near").textContent = st.nearest_station || "—";
-  const b = st.battery_pct; $("batt").textContent = b == null ? "—" : b.toFixed(0) + "%";
-  $("battbar").style.width = (b || 0) + "%";
-  $("battbar").style.background = b < 25 ? "var(--red)" : b < 50 ? "var(--amber)" : "var(--green)";
-  $("cargo").innerHTML = (st.carrying || []).length ? st.carrying.map(c => `<span class="chip">${c}</span>`).join("") : '<span class="val">empty</span>';
-  $("mission").textContent = st.mission || "—";
-  $("pose").textContent = st.x == null ? "—" : `${st.x.toFixed(2)}, ${st.y.toFixed(2)}  ${st.yaw_deg.toFixed(0)}°`;
+  $("robotstitle").textContent = robots.length > 1 ? `Fleet · ${robots.length} robots` : "Robot";
+  $("robotlegend").innerHTML = robots.length > 1
+    ? robots.map((r, i) => `<i style="background:${RC[i % RC.length]}"></i>${r.name}`).join(" &nbsp;") : '<i style="background:var(--amber)"></i>robot';
+  $("robots").innerHTML = (robots.length ? robots : [{}]).map((st, i) => {
+    const b = st.battery_pct, bc = b < 25 ? "var(--red)" : b < 50 ? "var(--amber)" : "var(--green)";
+    const cargo = (st.carrying || []).length ? st.carrying.map(c => `<span class="chip">${c}</span>`).join("") : '<span class="val">empty</span>';
+    return `<div class="robot">
+      <div class="row"><span class="rname" style="color:${RC[i % RC.length]}">${robots.length > 1 ? st.name : ""}</span>
+        <span class="state ${st.state || "error"}">${st.state || "offline"}</span></div>
+      <div class="row"><span class="label">${st.nearest_station || "—"}</span><span class="val">${b == null ? "—" : b.toFixed(0) + "%"}</span></div>
+      <div class="bar"><div style="width:${b || 0}%;background:${bc}"></div></div>
+      <div class="row"><span class="label">Carrying</span><span class="chips">${cargo}</span></div>
+      <div class="row"><span class="label">Last</span><span class="val" title="${(st.last_message || "").replace(/"/g, "&quot;")}">${(st.last_message || "—").replace(/</g, "&lt;")}</span></div>
+    </div>`;
+  }).join("");
+  const v = S.vision;
+  if (v) {
+    const src = `/camera/${v.robot}.jpg?t=${v.t}`;
+    if ($("cam").dataset.src !== src) { $("cam").src = src; $("cam").dataset.src = src; }
+    $("verdict").className = "verdict " + (v.found ? "ok" : "bad");
+    $("verdict").textContent = `${v.robot} · ${v.station} · ${v.item}: ${v.found ? "on the shelf (" + v.confidence.toFixed(2) + ")" : "NOT on the shelf"} · ${v.latency_ms.toFixed(0)} ms`;
+  }
   $("feed").innerHTML = S.events.map(e => `<li><span class="t">${e.t}</span><span class="k ${e.kind}">${e.kind}</span><span>${e.text.replace(/</g, "&lt;")}</span></li>`).join("");
   const K = S.kpis || {}, f = (v, u) => v == null ? "—" : `${v}<small>${u}</small>`;
   $("k_m").innerHTML = K.missions ?? "—"; $("k_s").innerHTML = f(K.success_rate, "%"); $("k_d").innerHTML = f(K.distance_m, "m");

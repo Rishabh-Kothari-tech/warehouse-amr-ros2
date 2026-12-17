@@ -3,6 +3,7 @@
 the Nav2 plan and agent events until the agent replies.
 
     python3 scripts/record_demo.py "I need bolts and bearings at packing" demo.jsonl
+    python3 scripts/record_demo.py "bolts, brake pads and hall sensors to packing" fleet.jsonl amr1,amr2,amr3
 
 Needs the full stack running (simulation, navigation, warehouse_tasks, amr_dashboard ops.launch.py).
 Render with scripts/render_demo_gif.py.
@@ -21,6 +22,7 @@ from amr_interfaces.srv import ListStations
 
 def main():
     request, out = sys.argv[1], sys.argv[2]
+    robots = [r for r in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if r]
     rclpy.init()
     n = Node('demo_recorder')
     n.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
@@ -31,8 +33,11 @@ def main():
 
     n.create_subscription(String, '/warehouse/status', lambda m: log('status', json.loads(m.data)), 10)
     n.create_subscription(String, '/agent/events', lambda m: log('event', json.loads(m.data)), 50)
-    n.create_subscription(Path, '/plan', lambda m: log('plan', [(round(p.pose.position.x, 2), round(p.pose.position.y, 2))
-                                                              for p in m.poses[::4]]), 5)
+    for r in robots or ['']:
+        pre = f'/{r}' if r else ''
+        n.create_subscription(Path, f'{pre}/plan', lambda m, r=r: log('plan', {'robot': r, 'poses': [
+            (round(p.pose.position.x, 2), round(p.pose.position.y, 2)) for p in m.poses[::4]]}), 5)
+        n.create_subscription(String, f'{pre}/perception/last', lambda m: log('vision', json.loads(m.data)), 10)
 
     def on_resp(m):
         done['reply'] = json.loads(m.data)
@@ -50,7 +55,7 @@ def main():
         rclpy.spin_once(n, timeout_sec=0.1)
     log('request', request)
     pub.publish(String(data=request))
-    while done['reply'] is None and time.time() - t0 < 300:
+    while done['reply'] is None and time.time() - t0 < 600:
         rclpy.spin_once(n, timeout_sec=0.05)
     end = time.time() + 2
     while time.time() < end:

@@ -110,6 +110,26 @@ Velocity chain: `controller_server → cmd_vel_nav → velocity_smoother → cmd
 | Two-item delivery across the warehouse | — | 11–21 m in 49–77 s |
 | Odometry drift per 45 m lap | < 10 cm | 3 cm |
 
+## 6a. Fleet and perception (v1.1)
+
+```mermaid
+flowchart LR
+    A["agent"] -->|plan / execute| M["warehouse_manager<br/>fleet allocation"]
+    M -->|/amrK/navigate_to_pose| N1["Nav2 container per robot<br/>AMCL · planner · controller · collision monitor"]
+    M -->|/amrK/perception/verify_pick| P["perception node per robot<br/>YOLO11n ONNX on CPU"]
+    C["/amrK/camera"] --> P
+    MS["map_server /map"] --> N1
+    N1 --> R["amr1 · amr2 · amr3<br/>ros2_control, prefixed frames"]
+    P -->|perception/last, annotated| D["dashboard"]
+    M -->|status + fleet_json| D
+```
+
+- Namespaces `amr1`… with frames `amrK/odom`, `amrK/base_footprint` on one `/tf`; one `/map`.
+- `PlanOrders` returns steps with a `robot` field; `ExecuteMission` runs each robot's steps in its own thread and
+  reports per-robot feedback; robots drive back to their parking bays afterwards.
+- Before each pick: `VerifyPick(station, item)` → `found`, `confidence`, `seen`, `latency_ms` (0.5–3 s, mostly waiting
+  for a fresh camera frame; inference ≈ 50 ms on the CPU).
+
 ## 7. Design decisions
 
 Recorded as ADRs in [`docs/adr/`](adr/). The safety argument is in [`safety_case.md`](safety_case.md) and

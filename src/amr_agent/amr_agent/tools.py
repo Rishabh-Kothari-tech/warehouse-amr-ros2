@@ -80,6 +80,8 @@ TOOLS: List[dict] = [
                             'station': {'type': 'string'},
                             'action': {'type': 'string', 'enum': ['goto', 'pick', 'drop', 'charge']},
                             'item': {'type': 'string'},
+                            'robot': {'type': 'string', 'description': 'fleet only: robot that performs the step '
+                                                                       '(copy it from plan_orders)'},
                         },
                         'required': ['station', 'action'],
                     },
@@ -163,7 +165,8 @@ class ToolExecutor:
                         return {'error': f'step {i}: action must be one of {sorted(ACTIONS)}'}
                     if s['action'] in ('pick', 'drop') and not s.get('item'):
                         return {'error': f'step {i}: {s["action"]} needs an item'}
-                clean = [{'station': s['station'], 'action': s['action'], 'item': s.get('item', '') or ''} for s in steps]
+                clean = [dict({'station': s['station'], 'action': s['action'], 'item': s.get('item', '') or ''},
+                              **({'robot': str(s['robot'])} if s.get('robot') else {})) for s in steps]
                 return self.backend.execute_mission(clean, str(args.get('mission_id', '') or ''), self.on_feedback)
             if name == 'cancel_mission':
                 return self.backend.cancel_mission()

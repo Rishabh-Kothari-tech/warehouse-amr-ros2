@@ -7,7 +7,7 @@ on:
 
 jobs:
   unit-tests:
-    name: Unit tests (scheduler, agents, evaluation harness)
+    name: Unit tests (scheduler, fleet allocation, agents, detector, evaluation harness)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -15,11 +15,11 @@ jobs:
         with:
           python-version: '3.12'   # Ubuntu 24.04 / ROS 2 Jazzy system Python
       - name: Install test dependencies
-        run: pip install pytest pyyaml
+        run: pip install pytest pyyaml numpy opencv-python-headless onnxruntime
       - name: Run tests
         env:
-          PYTHONPATH: src/amr_tasks:src/amr_agent:src/amr_agent/test
-        run: python -m pytest -q src/amr_tasks/test src/amr_agent/test
+          PYTHONPATH: src/amr_tasks:src/amr_agent:src/amr_agent/test:src/amr_perception
+        run: python -m pytest -q src/amr_tasks/test src/amr_agent/test src/amr_perception/test
       - name: Offline agent benchmark (rule-based baseline)
         env:
           PYTHONPATH: src/amr_tasks:src/amr_agent

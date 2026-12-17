@@ -26,6 +26,10 @@ setup(
             glob('worlds/*.wbt')
         ),
         (
+            os.path.join('share', package_name, 'worlds', 'textures'),
+            glob('worlds/textures/*.png')
+        ),
+        (
             os.path.join('share', package_name, 'resource'),
             glob('resource/*')
         ),
